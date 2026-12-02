@@ -1,6 +1,7 @@
 import { damageToDo } from './Damage';
 import { damageTotal } from '../damage';
 import { Wrench, MessageSquare, PoundSterling, CalendarDays, ShieldCheck, Home as HomeIcon, Bell, ArrowRight, CircleCheck, Phone, FileSignature, Hammer } from 'lucide-react';
+import { WelcomeBar } from '../welcome';
 import { useStore, money } from '../store';
 import { daysFrom, parseDate, LSP_PHONE } from '../data';
 import { Btn, Card, Chip, Kpi, Note, Empty } from '../ui';
@@ -34,6 +35,7 @@ export default function HomePage() {
   ].sort((a, b) => daysFrom(a.d) - daysFrom(b.d)).slice(0, 5);
   return <>
     <PageHeader title={`Hello, ${t.name.split(' ')[0]}`} action={<div className="flex"><Btn kind="outline" icon={<MessageSquare size={18} />} onClick={() => s.go('messages')}>Message LSP</Btn><Btn icon={<Wrench size={18} />} onClick={() => s.go('repairs', 'new')}>Report a repair</Btn></div>} />
+    <WelcomeBar />
     <div className="row">
       <div className="hero grow">
         <div className="col grow" style={{ gap: 14 }}>

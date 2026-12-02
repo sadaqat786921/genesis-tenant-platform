@@ -1,6 +1,7 @@
 import { damageLabel } from '../damage';
 import { useState } from 'react';
 import { FileText, Download, Eye, FolderOpen } from 'lucide-react';
+import { WelcomeCard } from '../welcome';
 import { useStore } from '../store';
 import { parseDate } from '../data';
 import { Btn, Card, Chip, Empty, Kpi, FilterBar, applyFlt, useFlt, yearsOf } from '../ui';
@@ -44,6 +45,7 @@ export function Documents() {
   const n = (k: Kind[]) => all.filter(d => k.includes(d.kind)).length;
   return <>
     <PageHeader crumbs={crumbsFor('documents', s.go)} title="Documents" />
+    <WelcomeCard />
     <div className="grid g4">
       <Kpi icon={<FileText size={18} />} tone="brand" label={s.role === 'tenant' ? 'Tenancy' : 'Your documents'} value={n(s.role === 'tenant' ? ['Tenancy'] : ['My documents'])} caption={s.role === 'tenant' ? 'agreement and deposit' : 'uploaded for checks'} />
       <Kpi icon={<FileText size={18} />} tone="ok" label="Safety certificates" value={n(['Safety certificate'])} caption="gas, electrical, energy" />

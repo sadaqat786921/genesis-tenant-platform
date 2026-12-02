@@ -54,3 +54,6 @@ The client has approved this design. When editing:
   - LSP checks: per-person document status; DemoAnswer "Check everything" (→ stage 3) or "A document needs redoing" (back to Your application). References cover every payer; every payer signs the agreement (`tn.coSigned`).
   - Helpers `payersOf`, `householdOf`, `affordOf`, `appTodo` are also used by Shell (counts, alerts), Documents and Account.
 - `lib.tsx`: status wording, the LSP paper template (`DocSheet`), inspection and repair report pop-ups, `AskModal`/`sendMsg`, `DemoAnswer`, `holdingOf`.
+
+## Welcome pack (`src/welcome.tsx`)
+- LSP's tenant pack (set in Company Admin › Welcome packs) arrives with the login email and is kept here. Home shows a one-line **"Your welcome pack is ready"** bar until it is confirmed; **Documents** has a **Welcome pack** card (every file with View, sent and confirmed dates). Confirm in a pop-up with the tick "I have received and read my welcome pack" (date and time recorded, kept in sessionStorage `genesis-welcome-pack`).
